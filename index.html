@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WaterGuard | Protect Every Drop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-visual">
+    <div class="visual-content">
+      <div class="logo">💧 WATERGUARD</div>
+      <span class="eyebrow">KARACHI SMART WATER INITIATIVE</span>
+      <h1>Protect<br>Every Drop.</h1>
+      <p>Report. Track. Resolve. Together for a better Karachi.</p>
+      <div class="visual-points">
+        <span>✓ Smart Complaint System</span>
+        <span>✓ Interactive City Map</span>
+        <span>✓ Water Tanker Requests</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      <div class="drop-icon">💧</div>
+      <span class="eyebrow">WELCOME TO WATERGUARD</span>
+      <h2>Get Started</h2>
+      <p>Create your demo citizen session.</p>
+
+      <label>Full Name *</label>
+      <input id="fullName" placeholder="Enter your name">
+
+      <label>CNIC / Optional ID</label>
+      <input id="cnic" placeholder="Optional — digits only" inputmode="numeric">
+      <small>CNIC is optional. Any number of digits is accepted. For this demo, do not enter your real CNIC.</small>
+
+      <button class="primary-btn full" onclick="login()">Continue to WaterGuard →</button>
+      <p class="founder">Founded by Muhammad Hasnain</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+  <aside class="sidebar">
+    <div class="brand"><span>💧</span> WaterGuard</div>
+    <div class="brand-caption">PROTECT EVERY DROP</div>
+
+    <div class="user-card">
+      <div class="avatar" id="sideAvatar">H</div>
+      <div><b id="sideName">Citizen</b><small>Citizen Account</small></div>
+    </div>
+
+    <div class="menu-label">WORKSPACE</div>
+    <button class="nav active" onclick="go('dashboard',this)">⌂ <span>Dashboard</span></button>
+    <button class="nav" onclick="go('report',this)">＋ <span>Report a Problem</span></button>
+    <button class="nav" onclick="go('tracking',this)">◉ <span>Track Complaints</span></button>
+    <button class="nav" onclick="go('cityMap',this)">⌖ <span>Karachi Map</span></button>
+    <button class="nav" onclick="go('tanker',this)">🚰 <span>Water Tanker</span></button>
+
+    <div class="menu-label">MANAGEMENT</div>
+    <button class="nav" onclick="go('analytics',this)">▥ <span>Analytics</span></button>
+    <button class="nav" onclick="go('staff',this)">♙ <span>Staff Portal</span></button>
+    <button class="nav" onclick="go('admin',this)">⚙ <span>Admin Portal</span></button>
+    <button class="nav" onclick="go('ads',this)">▣ <span>Advertisements</span></button>
+    <button class="nav" onclick="go('notifications',this)">♢ <span>Notifications</span></button>
+    <button class="nav" onclick="go('profile',this)">◉ <span>My Profile</span></button>
+    <button class="nav" onclick="go('settings',this)">⚙ <span>Settings</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">🛡️ WaterGuard Demo</div>
+      <button class="logout" onclick="logout()">↪ Logout</button>
+      <small>© 2026 WaterGuard</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <small>Karachi, Pakistan · Smart Water Management</small>
+      </div>
+      <div class="top-right">
+        <select id="language" onchange="changeLanguage(this.value)">
+          <option value="English">English</option>
+          <option value="Urdu">اردو</option>
+          <option value="Sindhi">سنڌي</option>
+        </select>
+        <button class="icon-btn" onclick="go('notifications')">♢</button>
+        <div class="avatar" id="topAvatar">H</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="screen active" id="dashboard">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="tag">SMART CITY INITIATIVE</span>
+          <h1>Protect Every Drop.</h1>
+          <p>Welcome, <b id="welcomeName">Citizen</b>. Let's make Karachi water-secure.</p>
+          <button class="primary-btn" onclick="go('report')">Report Water Problem →</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1200" alt="Water and nature">
+      </div>
+
+      <div class="section-title">
+        <h3>City Overview</h3><span>YOUR ACCOUNT STATISTICS</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">💧</div><small>Total Complaints</small><h2 id="totalCount">0</h2></div>
+        <div class="stat-card"><div class="stat-icon">⏳</div><small>New Reports</small><h2 id="newCount">0</h2></div>
+        <div class="stat-card"><div class="stat-icon">🔧</div><small>In Progress</small><h2 id="progressCount">0</h2></div>
+        <div class="stat-card"><div class="stat-icon">✓</div><small>Fixed Reports</small><h2 id="fixedCount">0</h2></div>
+      </div>
+
+      <div class="section-title"><h3>What would you like to do?</h3></div>
+
+      <div class="feature-grid">
+        <div class="feature-card" onclick="go('report')">
+          <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600" alt="Water">
+          <div><h3>Report Water Problem</h3><p>Submit a leak or flood report.</p></div>
+        </div>
+        <div class="feature-card" onclick="go('tracking')">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Tracking">
+          <div><h3>Track Complaint</h3><p>Follow your complaint status.</p></div>
+        </div>
+        <div class="feature-card" onclick="go('cityMap')">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600" alt="Map">
+          <div><h3>Explore City Map</h3><p>See reported locations.</p></div>
+        </div>
+        <div class="feature-card" onclick="go('tanker')">
+          <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=600" alt="Water supply">
+          <div><h3>Request Water Tanker</h3><p>Join the tanker request queue.</p></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>Recent Complaints</h3><button class="soft-btn" onclick="go('tracking')">View All →</button></div>
+      <div id="recentComplaints" class="data-list"></div>
+
+      <div class="banner">
+        <h2>Every Drop Counts.</h2>
+        <p>Report water problems. Help your community. Protect Karachi.</p>
+      </div>
+    </section>
+
+    <!-- REPORT COMPLAINT -->
+    <section class="screen" id="report">
+      <div class="page-banner">
+        <span class="tag">CITIZEN SERVICES</span>
+        <h1>Report a Water Problem</h1>
+        <p>Provide accurate information so the relevant team can review your report.</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Complaint Details</h3>
+
+        <label>Complaint Title *</label>
+        <input id="complaintTitle" placeholder="Example: Water pipe leaking">
+
+        <label>Problem Category *</label>
+        <select id="category">
+          <option>Water Leakage / Pipe Burst</option>
+          <option>Street Flooding / Rainwater</option>
+          <option>No Water Supply</option>
+          <option>Low Water Pressure</option>
+          <option>Dirty or Contaminated Water</option>
+          <option>Open Manholes / Drainage Issues</option>
+          <option>Water Tanker Request</option>
+          <option>Other Water Problems</option>
+        </select>
+
+        <label>Detailed Description *</label>
+        <textarea id="description" placeholder="Describe the water problem and nearby landmarks..."></textarea>
+
+        <label>Upload Photos (Maximum 5)</label>
+        <input type="file" id="photos" accept="image/*" multiple onchange="previewPhotos()">
+        <div id="photoPreview" class="photo-preview"></div>
+
+        <label>Karachi Area / Address *</label>
+        <input id="location" placeholder="Example: Gulshan-e-Iqbal, Karachi">
+
+        <label>Location Coordinates</label>
+        <div class="two-buttons">
+          <button class="soft-btn" onclick="getGPS()">📍 Use GPS Location</button>
+          <button class="soft-btn" onclick="openManualMap()">⌖ Choose on Google Maps</button>
+        </div>
+        <input id="coordinates" placeholder="GPS coordinates (optional)" readonly>
+
+        <div id="locationMapBox" class="hidden">
+          <iframe id="locationMap" class="map-frame" title="Selected location map"></iframe>
+        </div>
+
+        <label>Priority Level *</label>
+        <select id="priority">
+          <option>Low</option><option>Medium</option>
+          <option>High</option><option>Critical</option>
+        </select>
+
+        <label>Contact Number *</label>
+        <input id="contact" type="tel" placeholder="03XXXXXXXXX">
+
+        <label>Date & Time</label>
+        <input id="dateTime" type="datetime-local">
+
+        <button class="primary-btn full" onclick="submitComplaint()">Submit Complaint →</button>
+        <div id="submitMessage" class="message"></div>
+      </div>
+
+      <div class="form-card">
+        <h3>✨ AI Complaint Assistant</h3>
+        <p>Need help writing your complaint? Enter a few details below.</p>
+        <textarea id="aiInput" placeholder="Tell us what happened..."></textarea>
+        <button class="soft-btn" onclick="assistComplaint()">Help Me Write</button>
+        <p id="aiOutput"></p>
+      </div>
+    </section>
+
+    <!-- TRACKING -->
+    <section class="screen" id="tracking">
+      <div class="page-banner"><h1>Complaint Tracking</h1><p>Check your submitted reports and their progress.</p></div>
+      <div class="form-card">
+        <h3>Search Complaint</h3>
+        <input id="trackingID" placeholder="Enter Complaint ID">
+        <button class="primary-btn" onclick="trackComplaint()">Track Now</button>
+        <div id="trackingResult"></div>
+      </div>
+      <div class="section-title"><h3>My Complaints</h3></div>
+      <div id="allComplaints" class="data-list"></div>
+    </section>
+
+    <!-- MAP -->
+    <section class="screen" id="cityMap">
+      <div class="page-banner"><h1>Karachi Water Map</h1><p>Explore complaint areas and reported problems.</p></div>
+      <div class="form-card">
+        <label>Search Area</label>
+        <input id="mapSearch" placeholder="Search Karachi area">
+        <button class="primary-btn" onclick="searchMap()">Search Map</button>
+        <iframe id="cityMapFrame" class="big-map" title="Karachi map" src="https://maps.google.com/maps?q=Karachi%20Pakistan&z=11&output=embed"></iframe>
+        <button class="soft-btn" onclick="openGoogleMaps()">Open Google Maps ↗</button>
+      </div>
+      <div class="section-title"><h3>Reported Locations</h3></div>
+      <div id="mapReports" class="data-list"></div>
+    </section>
+
+    <!-- WATER TANKER -->
+    <section class="screen" id="tanker">
+      <div class="page-banner">
+        <span class="tag">WATER SUPPLY SERVICE</span>
+        <h1>🚰 Water Tanker Request</h1>
+        <p>Request water supply and check your position in the demo queue.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><small>Total Requests</small><h2 id="tankerTotal">0</h2></div>
+        <div class="stat-card"><small>Pending Requests</small><h2 id="tankerPending">0</h2></div>
+      </div>
+
+      <div class="form-card">
+        <h3>New Tanker Request</h3>
+        <label>Full Name *</label>
+        <input id="tankerName" placeholder="Your name">
+        <label>Contact Number *</label>
+        <input id="tankerPhone" placeholder="03XXXXXXXXX">
+        <label>Delivery Address *</label>
+        <input id="tankerAddress" placeholder="Your Karachi address">
+        <label>Area *</label>
+        <input id="tankerArea" placeholder="Gulshan, Korangi, etc.">
+        <label>Water Tanker Size *</label>
+        <select id="tankerSize">
+          <option value="">Select size</option>
+          <option>Small</option><option>Medium</option><option>Large</option>
+        </select>
+        <label>Additional Instructions</label>
+        <textarea id="tankerNotes" placeholder="Optional instructions"></textarea>
+        <button class="primary-btn full" onclick="submitTanker()">Submit Tanker Request →</button>
+        <div id="tankerMessage" class="message"></div>
+      </div>
+
+      <div class="section-title"><h3>My Tanker Requests & Queue</h3></div>
+      <div id="tankerList" class="data-list"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="screen" id="analytics">
+      <div class="page-banner"><h1>WaterGuard Analytics</h1><p>Complaint insights and activity overview.</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><small>Total</small><h2 id="aTotal">0</h2></div>
+        <div class="stat-card"><small>New</small><h2 id="aNew">0</h2></div>
+        <div class="stat-card"><small>In Progress</small><h2 id="aProgress">0</h2></div>
+        <div class="stat-card"><small>Fixed</small><h2 id="aFixed">0</h2></div>
+      </div>
+      <div class="form-card"><h3>Category Analytics</h3><div id="categoryChart"></div></div>
+      <div class="form-card"><h3>Priority Analytics</h3><div id="priorityChart"></div></div>
+      <button class="primary-btn" onclick="exportCSV()">Download Excel-Compatible CSV Report</button>
+    </section>
+
+    <!-- STAFF -->
+    <section class="screen" id="staff">
+      <div class="page-banner"><h1>Staff Portal</h1><p>Review and update assigned water complaints.</p></div>
+      <div class="form-card">
+        <h3>Staff Demo Login</h3>
+        <input id="staffName" placeholder="Staff name">
+        <input id="staffCode" placeholder="Demo staff code">
+        <button class="primary-btn" onclick="staffLogin()">Enter Staff Portal</button>
+        <p class="hint">Demo code: STAFF-DEMO</p>
+      </div>
+      <div id="staffWorkspace"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="screen" id="admin">
+      <div class="page-banner"><h1>Admin Control Center</h1><p>WaterGuard management and operations.</p></div>
+      <div class="form-card">
+        <h3>Admin Demo Login</h3>
+        <input id="adminPassword" type="password" placeholder="Demo admin password">
+        <button class="primary-btn" onclick="adminLogin()">Access Admin Dashboard</button>
+        <p class="hint">Demo password: WG-ADMIN-DEMO</p>
+      </div>
+      <div id="adminWorkspace"></div>
+    </section>
+
+    <!-- ADS -->
+    <section class="screen" id="ads">
+      <div class="page-banner"><h1>Community Advertisements</h1><p>Sponsored messages and water awareness campaigns.</p></div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600" alt="Community">
+          <div><h3>Community Partners</h3><p>Supporting local initiatives.</p></div>
+        </div>
+        <div class="feature-card">
+          <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=600" alt="Environment">
+          <div><h3>Save Water Campaign</h3><p>Protect every drop.</p></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Demo Advertisement Management</h3>
+        <input id="adTitle" placeholder="Advertisement title">
+        <textarea id="adDescription" placeholder="Advertisement description"></textarea>
+        <button class="primary-btn" onclick="addAdvertisement()">Add Advertisement</button>
+        <div id="adList"></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="screen" id="notifications">
+      <div class="page-banner"><h1>Notifications</h1><p>Updates about your complaints and requests.</p></div>
+      <div id="notificationList" class="data-list"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" id="profile">
+      <div class="page-banner"><h1>My Profile</h1><p>Your WaterGuard account.</p></div>
+      <div class="form-card profile-card">
+        <div class="avatar profile-avatar" id="profileAvatar">H</div>
+        <h2 id="profileName">Citizen</h2>
+        <p>WaterGuard Citizen Account</p>
+        <p>Founder: Muhammad Hasnain</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="settings">
+      <div class="page-banner"><h1>Settings</h1><p>Manage your preferences.</p></div>
+      <div class="form-card">
+        <label>Language</label>
+        <select onchange="changeLanguage(this.value)">
+          <option>English</option><option>Urdu</option><option>Sindhi</option>
+        </select>
+        <label>Notification Preference</label>
+        <select id="notificationPreference">
+          <option>Enabled</option><option>Disabled</option>
+        </select>
+        <label>Display Theme</label>
+        <select id="themePreference" onchange="changeTheme(this.value)">
+          <option value="light">Light Aqua</option>
+          <option value="dark">Dark Ocean</option>
+        </select>
+        <button class="primary-btn" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </section>
+
+    <footer>
+      <h3>💧 WaterGuard — Protect Every Drop.</h3>
+      <p>Founded by Muhammad Hasnain · Karachi, Pakistan</p>
+      <p>Hackathon Demo & Real-World Project Concept</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
